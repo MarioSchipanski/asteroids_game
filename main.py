@@ -32,6 +32,9 @@ def main():
     AsteroidField.containers = updatable
     asteroid_field = AsteroidField()
 
+    shots = pygame.sprite.Group()
+    Shot.containers = (shots, updatable, drawable)
+
     # Game loop
 
     while True:
@@ -57,6 +60,13 @@ def main():
                       player.position, rock.position)
                 print("Game Over!")
                 sys.exit()
+
+            for shot in shots:
+
+                if shot.collides_with(rock):
+                    log_event("asteroid_shot")
+                    rock.split()
+                    shot.kill()
 
         pygame.display.flip()
 
